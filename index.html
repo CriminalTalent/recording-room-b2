@@ -150,7 +150,8 @@ input::placeholder,textarea::placeholder{color:#5b6067}
 /* ===== PC: 3단 (왼쪽 내 정보 · 가운데 장면 · 오른쪽 진술/행동) ===== */
 #side{display:none}
 #bar{position:relative}
-#gear{min-width:40px;font-size:18px;padding:2px 8px}
+#gear,#memobtn{min-width:40px;font-size:18px;padding:2px 8px}
+#memowin{position:fixed;z-index:70;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px #000a;resize:both;overflow:hidden;min-width:200px;min-height:140px;max-width:100vw;max-height:100vh}#memowin[hidden]{display:none}#memowin .mwh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:#ffffff12;cursor:move;touch-action:none;user-select:none;font-size:13px}#memowin .mwh button{min-height:28px;padding:1px 10px}#memowin textarea{flex:1;width:100%;min-height:0;resize:none;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--input);font-size:14px}
 #settings{position:absolute;right:0;top:100%;z-index:30;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--card);border:1px solid #5b6067;border-radius:0;min-width:180px;box-shadow:0 6px 24px #000a}
 #settings[hidden]{display:none}#settings button{min-height:36px}#settings input{width:100%}
 @media(min-width:1240px){
@@ -345,7 +346,7 @@ body.fs1 :is(#ui,#sidebody,#nbbody,#dtext,#dbar){zoom:1.15}body.fs2 :is(#ui,#sid
 </head>
 <body>
 <div class="wrap">
-<div id="bar"><span id="conn"></span><button id="gear" aria-label="설정" aria-expanded="false">⚙</button><div id="settings" hidden><button id="stest">소리 테스트</button><button id="snd" aria-label="소리 켜기/끄기">소리 켬</button><button id="mus" aria-label="배경음 켜기/끄기">배경음 켬</button><button id="savex">게임 저장 파일 내보내기</button><button id="rpt" hidden>오류·문제 제보</button><button id="focus" aria-pressed="false">자료 중심 보기</button><button id="stream" aria-pressed="false">방송 모드: 꺼짐</button><button id="fsz">글자 크기: 보통</button><button id="lzreset">레이아웃 너비 초기화</button><label class="row">음량 <input id="vol" type="range" min="0" max="1" step="0.05" aria-label="음량"></label><button id="shk">화면효과</button></div></div>
+<div id="bar"><span id="conn"></span><button id="memobtn" aria-label="메모창 열기/닫기" aria-pressed="false" title="메모창">📝</button><button id="gear" aria-label="설정" aria-expanded="false">⚙</button><div id="settings" hidden><button id="stest">소리 테스트</button><button id="snd" aria-label="소리 켜기/끄기">소리 켬</button><button id="mus" aria-label="배경음 켜기/끄기">배경음 켬</button><button id="savex">게임 저장 파일 내보내기</button><button id="rpt" hidden>오류·문제 제보</button><button id="focus" aria-pressed="false">자료 중심 보기</button><button id="stream" aria-pressed="false">방송 모드: 꺼짐</button><button id="fsz">글자 크기: 보통</button><button id="lzreset">레이아웃 너비 초기화</button><label class="row">음량 <input id="vol" type="range" min="0" max="1" step="0.05" aria-label="음량"></label><button id="shk">화면효과</button></div></div>
 <div id="vn">
 <div id="stage" hidden data-lamp="mid">
 <div class="scene">
@@ -372,7 +373,7 @@ body.fs1 :is(#ui,#sidebody,#nbbody,#dtext,#dbar){zoom:1.15}body.fs2 :is(#ui,#sid
 <script>
 "use strict";
 const LOGO="data:image/webp;base64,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";
-const BUILD="2026-12-18 · R51 · CASE 01–05 공개 · 06 비공개 · 1인 모드 포함";
+const BUILD="2026-12-18 · R56 · CASE 00 튜토리얼 · CASE 01–05 공개 · 06 비공개 · 1인 모드 포함";
 const HIDDEN_CASES=["c6"];
 const REPORT_URL="https://forms.gle/qGs1mmPT3pChNNyc9";
 const REPORT_ENTRY="";
@@ -591,6 +592,7 @@ const PROSE={
   split:"{X}는 {Y}를 감쌌고, {Y}는 {X}의 책임을 말했다. 한 사람이 내민 것을 다른 사람은 모른 채 지나쳤거나, 알면서도 받지 않았다.",
   mixed:"{X}: {xa}. {Y}: {ya}. 같은 질문에 두 사람은 다른 방식으로 답했고, 녹취는 그 차이를 고치지 않은 채 남겼다."},
  case:{
+  c0:{open:"영상 3초와 블랙박스의 ‘툭’ 소리가 한 이야기로 이어졌다. 아무도 일부러 숨기려 하지 않았다는 사실이 기록에 남았다. 다음에는 환호 속에서도 한 번 뒤를 돌아보기로 했다. 자리를 비웠던 경비 아저씨는 무죄였고, 사고의 가장 큰 이유는 인도에 걸쳐 선 고급 세단이었다는 것도 함께 남았다.",shut:"사이드미러 이야기는 끝내 온전히 녹취되지 않았다. 두 사람은 ‘못 봤다’와 ‘확인하지 않았다’의 차이를 아직 따로 들고 있다."},
   c1:{open:"밀봉 봉투는 테이블 위에 올라왔다. {A}는 자신이 왜 그 밤 기록실에 갔는지와, {B}가 무엇을 맡고 있었는지가 한 이야기였다는 것을 알게 되었다.",shut:"밀봉 봉투 이야기는 끝내 온전히 녹취되지 않았다. 그것을 열어 볼지 말지는 아직 {B}의 손에 있다."},
   c2:{open:"만년필은 {A}에게 돌아갔다. 돌려받는 물건과 함께, 그날 누가 그 방에 다시 손을 댔는지도 함께 건너갔다.",shut:"만년필은 돌아가지 않았다. {B}의 주머니 속에서, 아직 설명되지 않은 채다."},
   c3:{open:"외투는 증거물 봉투에 담겼다. {B}가 본 것은 옷이었고, 옷 속의 사람은 {A}가 아니었다. 그 사이를 메웠던 것이 무엇이었는지는 {B}가 오래 생각하게 될 것이다.",shut:"그날 외투가 왜 {A}에게 없었는지, {A}의 입으로는 끝까지 온전히 설명되지 않았다. 뒷모습의 기억은 {B}에게 그대로 남는다."},
@@ -602,7 +604,7 @@ const PROSE={
  inform:{one:"{X}가 제출한 봉투는 이 방에서 열렸다. {Y}가 그 문장을 어떻게 기억할지는 {Y}의 몫이다.",both:"서로를 향해 제출한 두 개의 봉투가 모두 열렸다. 이제 두 사람은 상대가 자신을 어떻게 적었는지 안다."}
 };
 /* 사건의 물건과 이어진 비밀 (배역, 번호) */
-const MOTIF={c6:[[0,2],[1,2]],c5:[[0,2],[1,2]],c1:[[1,0]],c2:[[1,1]],c3:[[0,2]],c4:[[0,1],[1,2]]};
+const MOTIF={c0:[[0,1],[1,0]],c6:[[0,2],[1,2]],c5:[[0,2],[1,2]],c1:[[1,0]],c2:[[1,1]],c3:[[0,2]],c4:[[0,1],[1,2]]};
 
 /* 비밀마다 [숨길 이유, 말할 이유]. 감정은 정하지 않고 걸려 있는 것만 적습니다. 순서: 사건 → 배역 A, B → SECRET 01~03 */
 const STAKES={
@@ -634,6 +636,7 @@ c4:[[["약속을 깨는 첫 말이 된다. {B}의 책임까지 함께 드러난�
 
 /* 설정 화면용 소개. 범인·진실이 드러나지 않게 씁니다 */
 const CASEINFO={
+ c0:{pitch:"튜토리얼 · 아이돌 차량이 지나가던 정문 앞에서 사이드미러가 접혔다. 환호 속에서 아무도 못 본 소소한 사고예요.",theme:"기억 · 확인 · 오해",roles:["소문을 먼저 가져온 사람","영상을 찍은 사람"]},
  c6:{
   "pitch": "“오늘은 뒤풀이까지 같이 가자.” 두 사람의 이름이 처음으로 나란히 실린 포스터. 오늘은 막공이다.",
   "theme": "무명 시절의 약속 · 성공과 대가",
@@ -659,6 +662,11 @@ const CASEINFO={
 /* ===== 케이스 상의 안내 (설정 화면 · hover/focus) =====
    시작 전에 두 사람이 맞춰 둘 것만 적습니다. 사건의 진실·범인·각자의 비밀은 적지 않습니다. */
 const CASEBRIEF={
+ c0:{
+  "a":{"k":"배역 A · 소문을 먼저 가져온 사람","p":["아이돌 그룹 ‘루미너스’의 오랜 팬입니다. 하린이 단지 앞을 지나간다는 소문을 보고 친구에게 바로 연락했습니다.","사진 찍는 걸 좋아하는지, 흥분하면 주변이 안 보이는 편인지 정해 보세요."]},
+  "b":{"k":"배역 B · 영상을 찍은 사람","p":["같은 아이돌의 팬이고 직캠 영상을 자주 올립니다. 소문을 듣고 정문 앞으로 나갔습니다.","영상을 올리기 전에 꼼꼼히 편집하는 편인지, 친구를 잘 감싸는 편인지 정해 보세요."]},
+  "fix":["두 사람은 같은 아파트 단지에 사는 친구입니다. 정문 앞에서 아이돌 차량을 구경한 날의 일입니다.","사건은 정문 앞 접촉 사고 하나입니다. 다친 사람은 없고 수리비는 8만 원 정도입니다. 피해 차량은 주차 금지 구역에 걸쳐 서 있었습니다.","{VICTIM}은 인도에 걸쳐 무단주차한 고급 세단의 차주입니다. 경비 {THIRD}도 같은 아이돌 팬입니다. 비밀은 사소하지만 공개하고 질문하는 흐름은 다른 사건과 같습니다."],
+  "free":"자유 설정 · 두 사람의 이름과 호칭, 나이·성별·직업, 말투, 차주와 경비 이름."},
  c6:{
   "a": {
     "k": "배역 A · 첫 주연을 맡은 배우",
@@ -1836,6 +1844,110 @@ CASES.c6={
 };
 const AVOID=["협박·약물 관련 언급","경부 압박·질식","금전 갈등","중독·독성","폭력 피해·자상","폭행·둔기 손상"];
 /* 소재 안내 / 무작위 제외 대상 태그를 기존 사건에도 달아 둡니다 */
+CASES.c0={no:"00",title:"정문 앞의 환호",resp:[0],place:"해든아파트 정문",tags:[],
+ now:"사건 다음 날 일요일 오전이다. 두 사람은 소소한 접촉 사고의 경위를 확인하겠다는 연락을 받고 왔다.",
+ shared:"{A}와 {B}는 같은 아파트 단지에 사는 친구고, 아이돌 그룹 ‘루미너스’의 오랜 팬이다. 멤버 하린이 이 단지 앞 도로를 지나간다는 소문이 돌았다. 정문 경비 {THIRD}도 하린 팬이라는 건 단지에서 다 안다.",
+ roles:[
+  {role:"소문을 먼저 가져온 사람",
+   story:["토요일 14:41에 {A}는 단지 커뮤니티에서 “오늘 15:00쯤 하린이 방송국으로 이동하며 해든아파트 앞을 지난다”는 글을 봤다. 확인도 하지 않고 {B}에게 바로 연락했다. 둘은 14:55에 정문 앞 인도에 섰다.",
+    "15:06에 하린이 탄 승합차가 천천히 지나갔다. 순식간에 사람들이 모여 환호했다. 인도 가장자리에 고급 세단 한 대가 두 바퀴를 걸치고 서 있어 인도가 좁았고, 사람들이 한쪽으로 몰렸다. 당신은 사진을 찍으려고 뒤로 물러서다 팔꿈치에 무언가 툭 걸렸다. 사람인 줄 알았고 뒤돌아보지 않았다. 환호 때문에 귀가 먹먹했다.",
+    "15:20에 관리사무소에서 연락이 왔다. 정문 앞에 세워 둔 차의 사이드미러가 접히고 도장이 긁혔다고 했다. 차주가 경위를 알고 싶어 한다. 당신은 “저는 못 봤어요”라고 답했다. 그 말이 얼마나 확실한 말이었는지는 당신이 정한다."],
+   times:[["14:41","단지 커뮤니티에서 하린 소문을 봤다."],["14:55","정문 앞 인도에 섰다."],["15:06","하린 차량이 지나가 환호했다."],["15:08","뒤로 물러서며 사진을 찍었다."],["15:20","관리사무소 연락을 받았다."],["15:25","차주에게 못 봤다고 답했다."]],
+   sure:["15:08쯤 사진을 찍으려고 뒤로 물러섰다.","그때 팔꿈치에 뭔가 걸린 느낌이 있었다.","차주에게는 못 봤다고 답했다."],
+   unsure:["팔꿈치에 걸린 게 사람이었는지 차였는지 모르겠다.","그 소리가 환호에 묻혔는지 내가 무시했는지 모르겠다.","‘못 봤다’고 한 말이 확인한 말이었는지 모르겠다."],
+   choice:"당신은 팔꿈치에 걸린 느낌과 ‘못 봤다’고 한 말을 어디까지 밝힐지 정한다. 기억나지 않는 부분을 확실한 기억처럼 말할 수는 없다.",
+   secrets:[
+    ["소문을 올린 사람","14:41의 글을 처음 올린 것이 당신이다. 방송국 이동이라는 말은 지인에게 들은 반쪽짜리 이야기였다. 글 때문에 정문 앞에 사람이 몰렸다는 사실이 마음에 걸렸다.","군중이 모인 이유","{A}","post","{A}는 하린 이동 소문을 처음 올린 사람이 자신이라고 밝혔다. 그 글을 보고 정문 앞에 사람이 모였다.","그 글, 확인하고 올린 거야?"],
+    ["팔꿈치에 걸린 느낌","15:08쯤 뒤로 물러서다 팔꿈치에 딱딱한 것이 걸렸다. ‘툭’ 소리도 났다. 사람 가방인 줄 알았고 뒤돌아보지 않았다. 환호가 너무 커서 더 신경 쓰지 못했다.","접힌 사이드미러","{A}","bbox","{A}는 15:08쯤 뒤로 물러서다 팔꿈치에 딱딱한 것이 걸렸고, 확인하지 않고 지나갔다고 밝혔다.","그때 뭐가 닿았는지 한 번도 안 봤어?"],
+    ["‘못 봤어요’라고 한 말","관리사무소에서 차주 질문에 반사적으로 “못 봤어요”라고 답했다. 거짓말하려던 건 아니었고, 정말 못 봤다. 하지만 걸린 느낌은 있었다는 말은 하지 않았다.","첫 진술","{A}","log","{A}는 ‘못 봤어요’가 반사적인 답이었고, 걸린 느낌이 있었다는 말은 하지 않았다고 밝혔다.","‘못 봤다’는 말과 ‘확인 안 했다’는 말은 같은 거야?"]
+   ]},
+  {role:"영상을 찍은 사람",
+   story:["토요일 14:55에 {B}는 {A}의 연락을 받고 정문 앞으로 나갔다. 휴대전화를 세로로 들고 15:06부터 하린 차량이 지나가는 장면을 3분쯤 촬영했다. 환호하며 비명을 지르는 목소리가 그대로 들어갔다. 인도에 걸쳐 선 고급 세단 때문에 사람들이 비좁게 서 있는 모습도 찍혔다.",
+    "집에 돌아와 영상을 올리기 전에 확인했다. 중간에 화면이 크게 흔들리는 3초가 있었다. 자기 비명이 너무 부끄러웠고, 그 구간에서 {A}의 팔꿈치와 접히는 무언가가 보이는 것 같았다. 당신은 그 3초를 잘라내고 올렸다.",
+    "15:20 이후 관리사무소에서 사이드미러 이야기를 들었다. 경비 {THIRD}가 슬쩍 다가와 “내가 잠깐 자리 비운 건 비밀로 해 줘, 하린 사인 받아 줄게”라고 했다. 당신은 대답을 얼버무렸다."],
+   times:[["14:55","정문 앞에 도착했다."],["15:06","하린 차량을 촬영하기 시작했다."],["15:09","촬영을 마쳤다."],["15:30","경비의 부탁을 들었다."],["17:20","영상 3초를 잘라내고 올렸다."]],
+   sure:["15:06부터 3분 가까이 촬영했다.","영상에서 3초를 잘라내고 올렸다.","경비가 자리를 비웠다는 말을 들었다."],
+   unsure:["잘라낸 3초에 정말 사이드미러가 접히는 장면이 있었는지 확신이 없다.","{A}가 팔꿈치로 쳤는지 직접 본 것은 아니다.","경비의 부탁에 승낙한 건지 얼버무린 건지 모르겠다."],
+   choice:"당신은 영상을 편집한 이유와 경비의 부탁을 어디까지 밝힐지 정한다. 짐작을 본 사실처럼 말할 수는 없다.",
+   secrets:[
+    ["잘라낸 3초","원본 영상 02:11~02:14의 3초를 잘라냈다. 비명이 부끄러운 것도 사실이고, {A}가 곤란해질까 걱정한 것도 사실이다. 어느 쪽이 더 컸는지는 스스로도 모른다.","영상 원본","{B}","video","{B}는 업로드 전에 영상 3초를 잘라냈다고 밝혔다. 그 구간에 {A}의 팔꿈치와 접히는 무언가가 있었을 수 있다.","그 3초에 뭐가 있었는데?"],
+    ["경비 아저씨의 부탁","경비 {THIRD}가 자리를 비운 사실을 비밀로 해 달라며 하린 사인을 약속했다. 당신은 대답을 얼버무렸다. 사인이 탐나서 일부러 확답하지 않은 면도 있다.","경비의 자리 비움","{B} · {THIRD}","log","{B}는 경비 {THIRD}가 자리를 비운 사실을 비밀로 해 달라고 부탁했다고 밝혔다.","그 부탁 때문에 말을 아낀 거야?"],
+    ["짐작과 확신","영상을 보고 ‘{A}가 쳤을 수도 있다’고 짐작했다. 하지만 직접 본 장면은 아니었고, 그래서 아무에게도 말하지 않았다. 짐작이 맞을까 봐 더 두려웠다.","짐작","{B}","bbox","{B}는 영상으로 {A}를 의심했지만 직접 본 일이 아니어서 말하지 않았다고 밝혔다.","의심했으면 왜 나한테 물어보지 않았어?"]
+   ]}
+ ],
+ stakes:[
+  [["내 글 때문에 사람이 몰렸다고 하면 부담스럽다.","사람이 모인 이유 하나를 직접 설명할 수 있다."],["내가 쳤다고 인정하게 된다.","환호 속에서 확인하지 못한 사정을 말할 수 있다."],["‘못 봤다’가 반쪽짜리 말이었음을 인정한다.","상대가 속은 게 아니라 같이 놓쳤음을 밝힌다."]],
+  [["영상을 편집한 사실이 의심을 살 수 있다.","잘라낸 이유를 직접 설명할 수 있다."],["경비와 한 약속 때문에 말을 아꼈다고 들릴 수 있다.","자리 비움 이야기를 기록에 남긴다."],["친구를 의심한 사실을 인정하게 된다.","짐작과 직접 본 것을 나눠 말한다."]]
+ ],
+ prologue:[["n","[일요일 09:30 · 해든아파트 관리사무소] 정문 앞에 세워 둔 차의 사이드미러가 접히고 도장이 긁혔다는 접수가 들어왔다."],["n","[10:20 · 관리사무소] 경비 근무일지에는 15:10 ‘이상 없음’이라는 한 줄뿐이다. 정문 CCTV에는 환호하는 사람들의 뒷모습이 가득 찍혀 있다."],["n","[11:00 · 녹취실 B2] 철문이 닫힌다. 탁자에는 도장이 긁힌 사이드미러 사진 한 장이 놓여 있다. 맞은편 사람에게 먼저 말을 건넬 시간이 조금 남았다."]],
+ enter:[["n","철문이 열리고 남자가 서류철을 들고 들어온다. 명함 소속 칸은 비어 있다."],["d","어제 15:08쯤 {PLACE} 앞에 주차된 차의 사이드미러가 접히고 도장이 긁혔습니다. 차주는 {VICTIM} 씨이고, 차는 주차 금지 표지 앞 인도에 걸쳐 서 있었습니다."],["d","수리비는 8만 원 정도입니다. 큰 사건은 아닙니다. 그래도 누가 쳤는지 모르는 채로 넘어가면 단지 분위기가 어색해집니다. 어제 두 분이 그 앞에 계셨다는 건 확인됐습니다."],["d","처음부터 한 분을 의심하는 건 아닙니다. 먼저 어제 15:00 무렵 두 분이 거기서 무엇을 하셨는지부터 듣겠습니다."]],
+ first:"어제 정문 앞에 나가게 된 이유부터 말씀해 주십시오. 누가 무엇을 먼저 알았습니까?",
+ nightIntro:[["d","이번에는 15:06 이후입니다. 차량이 지나가는 순간부터 사람들이 흩어질 때까지를 나눠서 듣겠습니다."]],
+ nightAsk:"15:08쯤 두 분은 각각 무엇을 보고 계셨습니까? 발밑이나 주변 차량은 보셨습니까?",
+ scene:"HD-00 / 해든아파트 정문 현장 확인서 · 15:40 작성\n[장소] 정문 오른쪽 인도 가장자리. 주차 금지 표지 바로 앞에 고급 수입 세단 한 대가 인도에 두 바퀴를 걸치고 서 있다. 인도 폭이 평소 약 2m에서 1m로 줄어 있다.\n[피해] 그 차량 운전석 쪽 사이드미러가 안쪽으로 접혀 있고 도장 긁힘 약 5cm. 유리와 차체에는 다른 손상이 없다. 다친 사람은 없다.\n[주변] 인도에는 팬 응원 문구가 적힌 종이와 음료 컵이 남았다. 경비실 유리문이 열려 있고 안쪽에는 사람이 없었다.",
+ sceneTitle:"현장 확인서",
+ prelim:"관리사무소 접수 메모\n15:25 차주 {VICTIM} 씨가 사이드미러 이상을 확인했다. 정문 앞에는 팬 수십 명이 모였다 흩어진 뒤였다. 경비는 처음에 “자리를 지켰다”고 답했다.",
+ prelimTitle:"관리사무소 접수 메모",
+ evidence:{
+  bbox:["차량 블랙박스 판독","15:08:42 충격음 1회. 화면은 사람들의 뒤통수로 가득하고 사이드미러는 프레임 밖이다. 충격음 직후 “어, 방금 뭐야?”라는 목소리가 짧게 들리고 곧 환호에 묻힌다."],
+  log:["경비 근무일지","15:00 순찰 이상 없음. 15:10 이상 없음. 15:10 줄의 잉크 색과 필압이 앞줄과 다르다. 15:06~15:14 경비실은 비어 있었다."],
+  video:["{B}의 업로드 영상","원본 파일 길이 3분 00초, 업로드본 2분 57초. 02:11 지점에서 화면이 끊긴다."],
+  park:["무단주차 단속 기록","14:20 경비 {THIRD}가 해당 고급 세단에 계도 스티커를 붙이고 관리사무소에 차주 연락을 요청했다. 차주 {VICTIM}은 ‘잠깐이면 된다’며 차를 빼지 않았다. 14:55 기준 인도 폭은 약 1m다."],
+  post:["단지 커뮤니티 게시글","14:41 “오늘 15:00쯤 하린이 방송국 이동하며 우리 아파트 앞 지나감. 확실함!” 작성자 닉네임은 ‘한낮의하린’. 댓글 41개."]
+ },
+ keyev:[["bbox",null],["log",null],["park",null]],
+ papers:{
+  ch1:[
+   ["report","일요일 · 차주 접수서","차주 {VICTIM}이 15:25에 접수했다. “사이드미러 수리비 때문에 화내려는 게 아닙니다. 누가 쳤는지, 쳤으면 한마디 해 줬으면 좋겠습니다.”"],
+   ["cctv","15:06~15:14 · 정문 CCTV 판독","15:06 승합차가 정문 앞을 지난다. 인도에 사람이 몰리고 모두 도로 쪽을 향해 휴대전화를 든다. 15:08 {A}로 보이는 사람이 뒷걸음질하는 모습이 일부 보이지만 사이드미러는 다른 사람에게 가려진다. 15:06~15:14 경비실 안에는 사람이 없다."],
+   ["sum1","지금까지 확인된 것 1","· 사이드미러는 15:08쯤 접혔다.\n· 현장에는 팬 수십 명이 있었다.\n· 확인할 것 — 15:08에 사이드미러 곁에 가장 가까이 있던 사람은 누구인가?"]
+  ],
+  ch2:[
+   ["guard","경비 {THIRD} 진술서","“15:06에 하린이 탄 차를 보고 저도 모르게 나갔습니다. 15:14에 돌아왔습니다. 그 사이 사고가 났는지는 몰랐습니다.” 처음 진술은 “자리를 지켰다”였다. 다만 “14:20에 그 차에 스티커를 붙이고 차주에게 전화해 달라고 했다”는 말은 처음부터 일관됐다."],
+   ["rumor","14:41 게시글 확인","게시글 작성 기기와 {A}의 휴대전화가 같은 계정에 로그인된 기록이 있다. 글의 출처는 지인에게 들은 이야기라고 한다."],
+   ["sum2","지금까지 확인된 것 2","· 경비는 15:06~15:14에 자리를 비웠다.\n· 14:41 글 덕분에 정문 앞에 사람이 몰렸다.\n· 15:10 ‘이상 없음’은 나중에 적은 것으로 보인다."]
+  ],
+  ch3:[
+   ["firstlog","일요일 면담 원음 · 발췌","문　사이드미러 쪽에서 뭔가 보셨습니까?\n{A} “못 봤어요. 사람이 너무 많았어요.”\n문　그때 {B} 씨는 어디 계셨습니까?\n{B} “저는 영상 찍느라 앞만 봤어요.”"],
+   ["rule2","영상 파일 정보","업로드본의 편집 시각은 17:20이다. 원본에는 02:11~02:14에 흔들림이 크다. 편집한 사람은 {B}의 기기다."],
+   ["sum3","지금까지 확인된 것 3","· 아무도 사이드미러가 접히는 순간을 직접 보지 못했다고 말한다.\n· 영상 3초가 잘려 있다.\n· 확인할 것 — ‘못 봤다’와 ‘확인하지 않았다’는 같은 말인가?"]
+  ]
+ },
+ ch2:["두 분 진술에서 사이드미러 곁에 있던 사람이 달라집니다. 각자 15:08에 서 있던 위치를 말씀해 주시겠습니까?","경비 근무일지의 ‘이상 없음’은 실제로 그 시각에 적힌 걸까요? 그 한 줄이 사실처럼 쓰인 과정을 설명해 보십시오."],
+ ch3:["‘못 봤다’는 말은 아무 일도 없었다는 뜻입니까, 확인하지 않았다는 뜻입니까?","영상에서 빠진 3초는 누가 어떤 이유로 잘랐습니까?"],
+ q:{ch1:["우리 어제 정문 앞에 몇 시에 나갔지?","처음 관리사무소에서 뭐라고 말했어?"],ch2:["소문 글, 누가 올린 건지 알고 있었어?","15:08에 넌 어디를 보고 있었어?"],ch3:["영상 편집은 언제 했어?","그때 ‘툭’ 소리를 들었어?"],ch4:["우리가 서로에게 확인하지 않은 건 뭐였을까?","다음에 또 소문이 돌면 어떻게 할래?"]},
+ sealed:[
+  "영상 원본 · 02:11~02:14\n{B}의 원본 영상에서 환호성이 커지는 순간 화면 오른쪽 아래의 사이드미러가 안쪽으로 접힌다. 그 앞에 {A}의 팔꿈치가 보인다. 업로드본에는 이 3초가 없다.",
+  "블랙박스 원본 음성\n15:08:42 ‘툭’ 소리 1회. 직후 {A}의 목소리 “어, 방금 뭐야?” 이어서 환호성이 커지고 “사진 찍어야지, 비켜 줘요!”라는 말이 들린다. {A}는 뒤돌아보지 않는다.",
+  "경비 근무일지 원본\n15:10 ‘이상 없음’은 15:35에 적혀 있다. 15:06~15:14 경비실은 비어 있었다. 경비 {THIRD}는 15:40에 관리사무소에 사실을 털어놓았다.\n경비실 시야 판독 · 14:20에 경비가 해당 차량에 계도 스티커를 붙인 기록이 있다. 경비실 유리문에서 주차 구획의 사이드미러 쪽은 기둥에 가려 보이지 않는다. 그 시각 경비가 자리를 지켰어도 접촉 장면은 볼 수 없었다."
+ ],
+ deal:{text:"여러분이 직접 확인한 사실은 어디까지입니까? 말하지 않은 사정이 있다면 메모의 해당 비밀을 공개해 기록에 남기셔도 됩니다.",opts:[["coop","내가 겪은 일을 진술한다"],["inform","상대에 관한 진술을 제출한다"],["hold","진술을 보류한다"]]},
+ last:["두 분이 다시 같은 소문을 들었다면 이번에는 어떻게 하시겠습니까?","이 방을 나서기 전에, 직접 본 것과 짐작한 것을 구분해 주십시오."],
+ answer:{who:"a",motive:"park",record:"log",guard:"none"},
+ right:["who","motive","record","guard"],
+ vf:[
+  ["who","팔꿈치가 직접 닿아 사이드미러를 접히게 한 사람",[["a","{A}"],["b","{B}"],["third","자리를 비운 경비 {THIRD}"]]],
+  ["motive","사고가 난 가장 큰 이유",[["park","인도에 걸쳐 무단주차한 차 때문에 인도가 좁아져 물러설 곳이 없었다"],["lean","누군가 일부러 기대거나 만졌다"],["rider","지나가던 배달 오토바이가 쳤다"]]],
+  ["record","‘아무 일도 없었다’는 말이 사실처럼 굳어진 기록",[["log","경비 근무일지의 ‘15:10 이상 없음’"],["cam","{B}가 올린 영상"],["bbox","차량 블랙박스의 충격음 기록"]]],
+  ["guard","사고에 대한 경비 {THIRD}의 책임",[["none","무죄다 (자리 비움은 별개의 일이고, 이미 단속 스티커를 붙였다)"],["some","자리를 비워 사고를 막지 못한 책임이 있다"],["full","사이드미러를 접히게 한 책임이 있다"]]]
+ ],
+ keeper:[["n","남자가 서류철 맨 뒤에서 합의서 양식 한 장을 꺼낸다. 금액 칸은 비어 있다."],["d","저는 관리사무소 민원 담당입니다. 비밀 녹취 방이라고 하기엔 사건이 소박하지요. 그래도 처음 오시는 분들께는 이런 사건이 연습이 됩니다."],["d","경비 {THIRD} 씨는 무죄입니다. 14:20에 이미 무단주차 스티커를 붙였고, 그 자리에 있었어도 막을 수 없던 일이니까요. 근무일지를 고쳐 적은 건 주의만 드리겠습니다."],["d","사고의 가장 큰 이유는 인도에 걸쳐 무단주차한 차입니다. {VICTIM} 씨께는 주차 위반 안내문이 나갑니다. 수리비는 두 분이 반씩 나누는 걸로 정리해 보시죠."],["d","합의서는 두 분의 말에 따라 쓰일 수도, 안 쓰일 수도 있습니다. 어쨌든 정문 앞 팬 응원은 앞으로 인도 쪽 선 안에서 하기로 안내문을 붙일 겁니다."]],
+ summary:"{A}는 하린 차량을 찍으려고 뒤로 물러서다 팔꿈치로 사이드미러를 쳤고, 환호에 묻혀 확인하지 못했다. {B}는 그 장면이 담긴 영상 3초를 잘라냈고, 경비 {THIRD}는 자리를 비운 사실을 일지에 가렸지만, 그 자리에 있었어도 막을 수 없었다. 결론적으로 경비 {THIRD}는 무죄이고, 사고의 가장 큰 이유는 고급 세단의 무단주차다.",
+ end:[["n","조명이 천천히 중앙으로 돌아온다. 녹음기의 붉은 불이 꺼지고 테이프가 감기는 소리만 남는다."]],
+ master:[
+  "{A}와 {B}는 같은 단지 친구이자 아이돌 그룹 ‘루미너스’의 팬이다. 경비 {THIRD}도 팬이다.",
+  "토요일 14:41에 {A}가 하린이 단지 앞을 지나간다는 글을 올렸다. 14:55에 두 사람이 정문 앞에 섰다.",
+  "15:06에 하린 차량이 지나갔고 사람들이 몰렸다. 경비 {THIRD}는 구경하려고 자리를 비웠다.",
+  "15:08에 {A}가 사진을 찍으려고 뒤로 물러서다 팔꿈치로 {VICTIM}의 차 사이드미러를 쳤다. 환호에 묻혀 확인하지 못했다.",
+  "{B}의 영상에는 그 장면이 담겼고 {B}는 업로드 전 3초를 잘랐다. 경비는 15:35에 일지에 ‘15:10 이상 없음’을 적었다.",
+  "{VICTIM}의 고급 세단은 인도에 걸쳐 무단주차되어 있었다. 경비 {THIRD}는 14:20에 스티커를 붙이고 차주 연락을 요청했다.",
+  "경비 {THIRD}는 무죄다. 자리를 비웠어도 경비실에서는 그 지점이 보이지 않았다.",
+  "차주 {VICTIM}은 수리비보다 경위를 알고 싶어 했다."
+ ],
+ proof:[["블랙박스 음성","15:08:42 ‘툭’ 소리 직후 {A}의 목소리가 들린다. 뒤를 확인하지 않았다는 것까지만 알 수 있다."],["영상 3초","잘라낸 구간에 사이드미러가 접히는 모습과 {A}의 팔꿈치가 있다. 의도는 이 영상으로 알 수 없다."],["근무일지","‘15:10 이상 없음’은 15:35에 적혔다. 그 한 줄 때문에 아무 일도 없었다는 말이 굳어졌다."],["무단주차","고급 세단이 인도에 두 바퀴를 걸쳐 서 있어 인도가 1m로 좁아졌다. 사람들이 몰릴 때 물러설 공간이 없던 것이 사고의 가장 큰 이유다. 경비는 14:20에 이미 스티커를 붙였다."],["경비실 시야","경비실 유리문에서는 사이드미러 쪽이 기둥에 가려 보이지 않는다. 경비는 일지를 고친 잘못은 있지만 사고의 책임은 없다."]],
+ outcomes:{"진상":"두 사람이 같은 흐름을 짚었다. 경비는 무죄로 정리됐고 무단주차 차량에는 안내문이 나갔다. 수리비는 나눠 내기로 했다.","불완전한 진실":"한 사람은 흐름을 짚었고 한 사람은 놓쳤다. 서류에는 아직 빈칸이 남았다.","보류":"결론 없이 끝났다. 합의서는 보류됐다.","새벽":"결론은 서로 어긋났다."}
+};
+
 CASES.c1.tags=["폭행·둔기 손상"];CASES.c2.tags=["폭행·둔기 손상"];CASES.c3.tags=[];CASES.c4.tags=[];
 
 /* ===== 수사 자료 보강: 변사 현장 조사서(CH1) · 예비 감정(CH2) · 부검·종합 소견(CH4) =====
@@ -1868,7 +1980,7 @@ const clip=(s,n)=>String(s??"").trim().slice(0,n);
 /* 사건과 배역. x = 배역 A를 맡는 플레이어 번호. 거부한 사람은 책임 배역에서 제외 */
 function pickCase(caseId,role,allow,done=[],avoid=[]){
   if(HIDDEN_CASES.includes(caseId))caseId="random";
-  const all=Object.keys(CASES).filter(id=>!HIDDEN_CASES.includes(id)).flatMap(id=>[{id,x:0},{id,x:1}]);
+  const all=Object.keys(CASES).filter(id=>!HIDDEN_CASES.includes(id)&&(id!=="c0"||caseId==="c0")).flatMap(id=>[{id,x:0},{id,x:1}]);
   const ok=c=>CASES[c.id].resp.every(r=>allow[r?1-c.x:c.x]);
   let list=all.filter(c=>ok(c)&&(!CASES[caseId]||c.id===caseId)&&(role==="a"?c.x===0:role==="b"?c.x===1:true)),changed=false;
   if(!list.length){list=all.filter(ok);changed=true}
@@ -1882,7 +1994,7 @@ function steps(long){
 }
 function newGame(set,chars){
   const cs=pickCase(set.case,set.role,chars.map(c=>c.allow!==false),set.done,set.avoid||[]);
-  G={said:[0,0],v:3,hide:!CASES[set.case]&&!!set.hideTitle,id:Math.random().toString(36).slice(2,10),set:{...set},cs:cs.id,x:cs.x,steps:steps(set.len==="long"),at:-1,seq:0,
+  G={said:[0,0],v:3,hide:!CASES[set.case]&&!!set.hideTitle,id:Math.random().toString(36).slice(2,10),set:{...set,...(cs.id==="c0"?{gun:"off"}:{})},cs:cs.id,x:cs.x,steps:steps(set.len==="long"),at:-1,seq:0,
     p:chars.map(c=>({...c,ev:[],verdict:null,final:null,deal:null,note:null,consentP:false,consentT:false,stmts:[]})),
     chat:[],pub:[],secrets:{},done:[null,null],ready:[false,false],turn:-1,deadline:0,ending:null};
   if(cs.id==="c6")G.storyEdition=22;else if(cs.id==="c5")G.storyEdition=19;else if(cs.id==="c4")G.storyEdition=7;else if(cs.id==="c3")G.storyEdition=10;else if(REVISED[cs.id])G.storyEdition=cs.id==="c2"?5:2;
@@ -6588,7 +6700,7 @@ function casePapers(stage){
 
 const ri=i=>i===G.x?0:1;             /* 플레이어 → 배역(0=A) */
 const pi=r=>r===0?G.x:1-G.x;         /* 배역 → 플레이어 */
-const names=()=>({A:G.p[pi(0)].name,B:G.p[pi(1)].name,VICTIM:G.set.victim||(G.cs==="c5"?"셰프":"피해자"),DETECTIVE:G.set.detective||"형사",THIRD:G.set.third||(G.cs==="c6"?"이정원":G.cs==="c5"?"한도경":C()===CASE3_R6||C()===CASE3_R8||C()===CASE3_R9||C()===CASE3_R10?"서 팀장":"관리인"),PLACE:C().place||G.set.place||"청람 기록보관소"});
+const names=()=>({A:G.p[pi(0)].name,B:G.p[pi(1)].name,VICTIM:G.set.victim||(G.cs==="c5"?"셰프":G.cs==="c0"?"한동수":"피해자"),DETECTIVE:G.set.detective||"형사",THIRD:G.set.third||(G.cs==="c0"?"곽두식":G.cs==="c6"?"이정원":G.cs==="c5"?"한도경":C()===CASE3_R6||C()===CASE3_R8||C()===CASE3_R9||C()===CASE3_R10?"서 팀장":"관리인"),PLACE:C().place||G.set.place||"청람 기록보관소"});
 const F=t=>fill(t,names());
 const step=()=>G.steps[G.at];
 const need=()=>{if(step().id==="more")return 0;const m=G.set.minSay,n=m===undefined||m===""||isNaN(+m)?2:Math.max(0,Math.min(5,+m));const nn=G.set.deep?Math.max(n,3):n;return step().id==="prologue"?Math.min(1,nn):nn};
@@ -6641,9 +6753,9 @@ function next(){
     else if(s.id==="night"){lines(c.nightIntro||COMMON.night);say(-2,F(c.nightAsk))}
     else if(c.last)c.last.forEach(t=>say(-2,F(t)));else lines(COMMON.last);
   }else if(s.id==="prologue"){lines(c.prologue||COMMON.prologue);if(GUNRULE[G.set.gun])say(-2,GUNRULE[G.set.gun])}
-  else if(s.id==="evidence"){lines(COMMON.evidence);if(c.scene)publish("scene","변사 현장 조사 보고서",c.scene)}
+  else if(s.id==="evidence"){lines(COMMON.evidence);if(c.scene)publish("scene",c.sceneTitle||"변사 현장 조사 보고서",c.scene)}
   else if(s.id==="ch1"){casePapers("ch1");lines(COMMON.ch1)}
-  else if(s.id==="ch2"){lines(COMMON.ch2a);if(c.prelim)publish("prelim","예비 감정 결과",c.prelim);c.keyev.forEach(([id,t],n)=>publish(id,c.evidence[id]?c.evidence[id][0]:"추가 기록",t??c.evidence[id][1],c.now&&!G.set.deep&&!(ALOUDKEY[G.cs]?ALOUDKEY[G.cs].includes(id):n<2)));casePapers("ch2");c.ch2.forEach(t=>Array.isArray(t)?lines([t]):say(-2,F(t)));lines(COMMON.ch2b)}
+  else if(s.id==="ch2"){lines(COMMON.ch2a);if(c.prelim)publish("prelim",c.prelimTitle||"예비 감정 결과",c.prelim);c.keyev.forEach(([id,t],n)=>publish(id,c.evidence[id]?c.evidence[id][0]:"추가 기록",t??c.evidence[id][1],c.now&&!G.set.deep&&!(ALOUDKEY[G.cs]?ALOUDKEY[G.cs].includes(id):n<2)));casePapers("ch2");c.ch2.forEach(t=>Array.isArray(t)?lines([t]):say(-2,F(t)));lines(COMMON.ch2b)}
   else if(s.id==="note")lines(COMMON.note);
   else if(s.id==="deal"){lines(COMMON.deal);say(-2,F(c.deal.text))}
   else if(s.id==="ch3"){dealResult();casePapers("ch3");if(c.ch3)ch3Lines();say(-1,"형사가 자리를 비운다.")}
@@ -6857,6 +6969,7 @@ function evidenceOf(i){
   return[...G.pub.map(e=>({id:e.id,title:e.title,text:e.text,file:!!e.file})),...mine];
 }
 const OPENING={
+ c0:["우리 어제 정문 앞에 몇 시에 나갔지?","그 소문 글, 어디서 보고 나한테 연락했어?","15:06~15:14 · 정문 CCTV 판독","그때 넌 어디를 보고 있었어?"],
  c1:["3년 전 기록을 옮길 무렵, 그때 담당자를 기억해?","그때 기록을 옮길 때 네가 맡은 일은 뭐였어?","최초 발견자 조서 ①","찻잔을 보고 제일 먼저 무슨 생각이 들었어?"],
  c2:["작년에 우리 12번 구역에 차 세웠던 거 기억나?","그날 라디오에서 제일 먼저 알아들은 말이 뭐였어?","영사동 운영 일지","영사동에는 무슨 일로 갔어?"],
  c3:["그날 정산실 앞에서 마주쳤을 때, 나한테 하려던 말 있었어?","실장이 널 부른 이유부터 들려줄래?","22:30 · 두 사람이 마주친 곳","우리가 정산실 앞에서 헤어진 뒤 넌 어디로 갔어?"],
@@ -7329,18 +7442,18 @@ function charCard(i,title,nameLabel="내 이름"){
    <details data-d="c${i}"><summary>상세 설정 (선택)</summary>
    ${input(p+"age","나이")}${input(p+"gender","성별")}${input(p+"job","직업")}${input(p+"nature","성격")}${input(p+"value","가치관")}${input(p+"fear","가장 두려워하는 것")}${input(p+"feeling","상대에 대한 감정")}${input(p+"secret","나만의 설정 (나만 봄)","",120)}</details></div>`;
 }
-const preview=()=>{if(cfg.set.case==="c6")return "CASE 06 · 소극장 은하 (사건 장소 고정) · 제3의 관계인은 무대감독";if(cfg.set.case==="c5")return "CASE 05 · 레스토랑 여백 (사건 장소 고정) · 제3의 관계인은 수셰프";if(cfg.set.case==="c4")return "CASE 04 · 솔안근린공원 (사건 장소 고정)";if(cfg.set.case==="c3")return "CASE 03 · 한결오피스텔 상가 205호 다온대부 정산실 (사건 장소 고정)";if(cfg.set.case==="c2")return "CASE 02 · 해진 자동차극장 영사동 (사건 장소 고정)";const n={VICTIM:cfg.set.victim||"피해자",PLACE:cfg.set.place||"청람 기록보관소",DETECTIVE:cfg.set.detective||"형사"};return `${fill("{DETECTIVE}",n)}: “${n.PLACE} 지하 2층에서 ${n.VICTIM} 씨가 발견되었습니다.” (CASE 01 기준 · 02~05는 장소가 정해져 있어요)`};
-const vic=()=>({VICTIM:cfg.set.victim||(cfg.set.case==="c5"?"셰프":"피해자")});
+const preview=()=>{if(cfg.set.case==="c0")return "CASE 00 · 해든아파트 정문 (튜토리얼 · 사건 장소 고정) · 제3의 인물은 경비";if(cfg.set.case==="c6")return "CASE 06 · 소극장 은하 (사건 장소 고정) · 제3의 관계인은 무대감독";if(cfg.set.case==="c5")return "CASE 05 · 레스토랑 여백 (사건 장소 고정) · 제3의 관계인은 수셰프";if(cfg.set.case==="c4")return "CASE 04 · 솔안근린공원 (사건 장소 고정)";if(cfg.set.case==="c3")return "CASE 03 · 한결오피스텔 상가 205호 다온대부 정산실 (사건 장소 고정)";if(cfg.set.case==="c2")return "CASE 02 · 해진 자동차극장 영사동 (사건 장소 고정)";const n={VICTIM:cfg.set.victim||"피해자",PLACE:cfg.set.place||"청람 기록보관소",DETECTIVE:cfg.set.detective||"형사"};return `${fill("{DETECTIVE}",n)}: “${n.PLACE} 지하 2층에서 ${n.VICTIM} 씨가 발견되었습니다.” (CASE 01 기준 · 02~05는 장소가 정해져 있어요)`};
+const vic=()=>({VICTIM:cfg.set.victim||(cfg.set.case==="c5"?"셰프":cfg.set.case==="c0"?"한동수":"피해자")});
 function caseBrief(k){
   const z=CASEBRIEF[k],c=({...CASES,c3:CASE3_R10,c4:CASE4_R7})[k],d=({c1:REVISED.c1,c2:CASE2_R5,c3:CASE3_R10,c4:CASE4_R7})[k]||c||{};
   if(!z||!c)return`<h3>상의 안내</h3><p class="cb-lead">사건을 무작위로 고르면 배역과 관계도 사건마다 달라집니다. 사건 카드에 마우스를 올리거나 눌러 보세요. 그 사건에서 시작 전에 맞춰 둘 것이 나옵니다.</p>`;
-  const n={VICTIM:cfg.set.victim||(k==="c5"?"셰프":"피해자"),PLACE:k==="c1"?(cfg.set.place||"청람 기록보관소"):(d.place||c.place||"현장"),THIRD:cfg.set.third||(k==="c6"?"이정원":k==="c5"?"한도경":k==="c3"?"서 팀장":"관리인"),DETECTIVE:cfg.set.detective||"형사",A:"A",B:"B"};
+  const n={VICTIM:cfg.set.victim||(k==="c5"?"셰프":k==="c0"?"한동수":"피해자"),PLACE:k==="c1"?(cfg.set.place||"청람 기록보관소"):(d.place||c.place||"현장"),THIRD:cfg.set.third||(k==="c0"?"곽두식":k==="c6"?"이정원":k==="c5"?"한도경":k==="c3"?"서 팀장":"관리인"),DETECTIVE:cfg.set.detective||"형사",A:"A",B:"B"};
   const F=t=>esc(fill(t,n)),part=(cls,x)=>`<div class="cb-part ${cls}"><b>${F(x.k)}</b>${x.p.map(t=>`<p>${F(t)}</p>`).join("")}</div>`;
   return`<h3>상의 안내 · CASE ${esc(d.no||c.no)} ${esc(d.title||c.title)}</h3><p class="cb-lead">시작 전에 두 사람이 맞춰 둘 것. 사건의 단서와 진실, 범인은 적혀 있지 않습니다.</p><div class="cb-grid">${part("pa",z.a)}${part("pb",z.b)}</div><div class="cb-fix"><b>변경이 어려운 설정 (특성상 고정)</b><ul>${z.fix.map(t=>`<li>${F(t)}</li>`).join("")}</ul></div><p class="cb-free">${F(z.free)}</p>`;
 }
 function caseCards(){
   const cur=cfg.set.case,one=(k,t,p,th)=>`<button class="opt case ${cur===k?"on":""}" data-case="${k}" aria-pressed="${cur===k}">${EVIMG[k+"_bg"]&&okImg(EVIMG[k+"_bg"])?`<img class="cthumb" src="${EVIMG[k+"_bg"]}" alt="">`:""}<b>${t}</b><small>${p}</small><small>${th}</small></button>`;
-  return`<div class="cases">${one("random","랜덤","어떤 사건이 걸릴지 모릅니다. 안 해 본 사건부터 나와요.","배역도 사건에 따라 달라져요")+Object.entries({...CASES,c3:CASE3_R10,c4:CASE4_R7}).filter(([k])=>!HIDDEN_CASES.includes(k)).map(([k,c])=>one(k,`CASE ${c.no} · ${esc(c.title)}${k==="c3"?" ▲ 상급자용":""}${played().includes(k)?" ✓":k==="c1"&&!played().length?" ★ 첫 판 추천":""}`,esc(CASEINFO[k].pitch),esc(CASEINFO[k].theme))).join("")}</div>
+  return`<div class="cases">${one("random","랜덤","어떤 사건이 걸릴지 모릅니다. 안 해 본 사건부터 나와요.","배역도 사건에 따라 달라져요")+Object.entries({...CASES,c3:CASE3_R10,c4:CASE4_R7}).filter(([k])=>!HIDDEN_CASES.includes(k)).sort(([x],[y])=>x==="c0"?-1:y==="c0"?1:0).map(([k,c])=>one(k,`CASE ${c.no} · ${esc(c.title)}${k==="c3"?" ▲ 상급자용":""}${k==="c0"?" · 튜토리얼":""}${played().includes(k)?" ✓":k==="c1"&&!played().length?" ★ 첫 판 추천":""}`,esc(CASEINFO[k].pitch),esc(CASEINFO[k].theme))).join("")}</div>
   <div class="casebrief" id="casebrief" aria-live="polite">${caseBrief(cur)}</div>
   <p class="dim cb-hint">카드에 마우스를 올리면 그 사건에서 시작 전에 상의할 점이 나옵니다. 모바일에서는 카드를 눌러 고르면 아래에 표시돼요.</p>`;
 }
@@ -7469,6 +7582,37 @@ const STATE={full:"공개",partial:"부분 공개",hidden:"비공개"};
 /* ----- 메모 (나만 보기, 언제든) ----- */
 const TABS={role:"배역",story:"기억",alibi:"알리바이",secret:"비밀",ev:"증거",log:"녹취록",memo:"개인 메모"};
 let tab="",revealing="",nbSig="";
+/* ----- 떠 있는 메모창: 화면 크기와 상관없이 쓰고, 끌어서 옮기고, 크기도 조절 (태블릿 터치 가능) ----- */
+const mwSaved=store.get("b2memowin")||{};
+const mw={on:!!mwSaved.on,x:mwSaved.x,y:mwSaved.y,w:mwSaved.w||300,h:mwSaved.h||260};
+function mwEl(){
+  let el=document.getElementById("memowin");if(el)return el;
+  el=document.createElement("div");el.id="memowin";el.hidden=true;
+  el.innerHTML='<div class="mwh"><b>📝 내 메모</b><button id="memoclose" aria-label="메모창 닫기">닫기</button></div><textarea id="memow" maxlength="4000" placeholder="이 기기에만 저장돼요. 상대에게 보이지 않습니다."></textarea>';
+  document.body.appendChild(el);
+  let drag=null;
+  el.querySelector(".mwh").addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=el.getBoundingClientRect();drag={sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top};e.target.setPointerCapture?.(e.pointerId)});
+  el.querySelector(".mwh").addEventListener("pointermove",e=>{if(!drag)return;mw.x=drag.ox+e.clientX-drag.sx;mw.y=drag.oy+e.clientY-drag.sy;mwApply()});
+  el.querySelector(".mwh").addEventListener("pointerup",()=>{if(drag){drag=null;mwSave()}});
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(el.hidden)return;const r=el.getBoundingClientRect();if(Math.abs(r.width-mw.w)>2||Math.abs(r.height-mw.h)>2){mw.w=Math.round(r.width);mw.h=Math.round(r.height);mwSave()}}).observe(el);
+  el.querySelector("#memoclose").addEventListener("click",()=>mwToggle(false));
+  el.querySelector("#memow").addEventListener("input",e=>{if(typeof V!=="undefined"&&V)store.set(memoKey(),e.target.value.slice(0,4000))});
+  return el;
+}
+function mwSave(){store.set("b2memowin",{on:mw.on,x:mw.x,y:mw.y,w:mw.w,h:mw.h})}
+function mwApply(){
+  const el=mwEl(),show=mw.on&&typeof V!=="undefined"&&!!V;el.hidden=!show;
+  const b=document.getElementById("memobtn");if(b)b.setAttribute("aria-pressed",String(mw.on));
+  if(!show)return;
+  const W=innerWidth,H=innerHeight,w=Math.max(200,Math.min(mw.w,W-8)),h=Math.max(140,Math.min(mw.h,H-8));
+  if(mw.x==null)mw.x=W-w-12;if(mw.y==null)mw.y=70;
+  mw.x=Math.max(0,Math.min(mw.x,W-80));mw.y=Math.max(0,Math.min(mw.y,H-40));
+  el.style.left=mw.x+"px";el.style.top=mw.y+"px";el.style.width=w+"px";el.style.height=h+"px";
+  const t=el.querySelector("#memow");if(document.activeElement!==t&&t.value!==memo())t.value=memo();
+}
+function mwToggle(on){mw.on=on===undefined?!mw.on:!!on;mwApply();mwSave();if(mw.on)setTimeout(()=>document.getElementById("memow")?.focus(),50);if(typeof tab!=="undefined"&&tab==="memo"&&typeof drawNotebook==="function")try{drawNotebook(true)}catch{}}
+addEventListener("resize",()=>{if(mw.on)mwApply()});
+setInterval(()=>{try{mwApply()}catch{}},1500);
 const memoKey=()=>`b2memo:${V.gid}:${V.i}`;
 const memo=()=>store.get(memoKey())||"";
 const shown=()=>D.cur?V.chat.filter(c=>c.n<=D.cur.n):[];
@@ -7476,6 +7620,7 @@ const sheet=s=>s.map(([k,v])=>`<h3>${esc(k)}</h3><div class="pre">${esc(v)}</div
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
 /* ----- R16: 배역 핵심 한 줄 요약 (사건 × A/B, 본인 시점만) ----- */
 const ROLEBRIEF={
+ c0:[{hide:"뒤로 물러서다 팔꿈치에 뭔가 걸렸지만 확인하지 않았다. 관리사무소에서는 못 봤다고만 답했다.",hand:"‘못 봤다’는 말은 거짓이 아니었지만 확인하지 않았다는 말이기도 했다."},{hide:"영상에서 3초를 잘라냈고, 경비의 부탁을 얼버무렸다.",hand:"직접 본 건 아니지만 영상 3초 때문에 상대를 의심했다."}],
  c6:[
   {
     "hide": "대표를 친 사람은 당신이다. 혼자 남은 시간에 한 일도 있다.",
@@ -7507,6 +7652,7 @@ const ROLEBRIEF={
 };
 /* ----- 관계 도식도: 내가 아는 범위의 관계만 표시 (배역별 라벨) ----- */
 const REL={
+ c0:{n:[["v","{VICTIM}","차주 · 접수한 사람"],["t","{THIRD}","경비 · 자리를 비운 사람"]],e:[["me","o","같은 단지 친구 · 같은 아이돌 팬"],["me","v","?"],["me","t",["같은 아이돌을 좋아하는 경비 아저씨","경비 아저씨의 부탁을 받은 사이"]],["o","v","?"]]},
  c1:{n:[["v","{VICTIM}","피해자"],["t","전임 담당자","3년 전 해고"]],e:[["me","o","3년 전 같은 보호시설 기록 이관에 참여"],["me","v","사건 당일 방문"],["o","v","사건 당일 방문"],["me","t",["내 서명과 진술이 해고 근거로 쓰임","내 이름이 든 확인서를 받고도 침묵"]],["o","t","?"]]},
  c2:{n:[["v","{VICTIM}","피해자 · 극장 진행자"]],e:[["me","o","12번 주차 구역 · 47초 음성 편지"],["me","v",["흰 봉투로 사연을 접수","라디오에서 내 목소리를 들음"]],["o","v","?"]]},
  c3:{n:[["v","{VICTIM}","피해자 · 정산실장"],["t","{THIRD}","채권관리인"]],e:[["me","o","같은 동네 · 어머니의 수선집"],["me","v",["함께 월말 결산을 하던 동료","어머니 대출금 100만 원 분쟁"]],["me","t",["일을 가르쳐 준 사수","?"]],["o","v","?"]]},
@@ -7605,7 +7751,7 @@ function notebook(){
     ${s.state==="full"||V.k==="end"||V.phase==="handout"?"":revealing===s.id?`<textarea id="rtext" maxlength="3000" placeholder="이 사실을 당신의 말투로"></textarea>${count("rtext")}<div class="row"><button class="on" data-rev="full">전체 공개</button><button data-rev="partial">부분 공개</button><button data-reveal="">비공개 유지</button></div>`:`<button data-reveal="${esc(s.id)}">이 비밀을 공개한다</button>`}</div>`).join("")}`;
   if(tab==="ev")return evTab();
   if(tab==="log")return shown().map(msgHtml).join("")||"<p class='dim'>아직 녹취가 없습니다.</p>";
-  return`<p class="dim">이 기기에만 저장되고 상대에게 보내지 않습니다.</p><textarea id="memo" style="min-height:200px">${esc(memo())}</textarea>`;
+  if(mw.on)return`<p class="dim">메모창이 떠 있어요. 📝 버튼이나 창의 ‘닫기’로 접을 수 있습니다.</p><button class="opt" data-act="memoclose">메모를 여기에서 쓰기</button>`;return`<p class="dim">이 기기에만 저장되고 상대에게 보내지 않습니다.</p><textarea id="memo" style="min-height:200px">${esc(memo())}</textarea>`;
 }
 function drawNotebook(force){
   const wide=isWide()||!!wins.side,dlg=$("#nb"),side=$("#side");
@@ -8122,6 +8268,7 @@ function soloRpLine(){
   return soloPick(SOLO_L.alibi);
 }
 const SOLO_CASE={
+ c0:[["14:55쯤 정문 앞에 나갔어요. 하린이 지나간다는 소문 때문이었죠.","소문 글을 보고 정문 앞에 갔어요. 3분 가까이 영상을 찍었고요."],["소문 글 보자마자 연락했어. 확인할 시간도 없었잖아.","나는 영상 찍느라 앞만 봤어. 그날은 정말 정신이 없었어."],["사진 찍으려고 뒤로 물러섰어. 그때 뭔가 걸렸는데 사람인 줄 알았어.","나는 앞만 봤어. 사이드미러 쪽은 보지도 못했고."]],
  c1:[["3년 전 기록을 옮기는 일을 도왔어요. 그때 인계 확인서가 있었죠.","기록을 옮기던 무렵 담당자한테 직접 들은 말이 있어요."],["기록을 옮기던 때 얘기라면 기억해. 그때는 일이 이렇게 커질 줄 몰랐어.","그때 담당자 생각이 나. 나한테 따로 할 말이 있었거든."],["찻잔이 두 개라서 신경 쓰여. 발견할 때 둘 다 멀쩡했대?","찻잔이 둘이었다면 누구랑 차를 마신 건지부터 궁금해."]],
  c2:[["라디오에서 익숙한 목소리를 들었어요. 차 안이 갑자기 조용해졌죠.","내 목소리였어요. 그걸 거기서 다시 듣게 될 줄은 몰랐어요."],["목소리부터 알아봤어. 거기서 들을 거라고는 생각 못 했어.","기억나. 내가 조수석이었잖아. 차 안에서 영화 얘기하던 것도."],["진행자를 만나서 부탁할 게 있었어.","방송에 내 목소리가 어떻게 나온 건지 직접 묻고 싶었어."]],
  c3:[["실장이 예전 계약번호를 확인해 달라고 했어요. 제가 그 일을 맡았었거든요.","어머니가 돈을 갚았다는 영수증을 가져오라고 했어요."],["전에 내가 정리한 계약번호 때문에 실장이 만나자고 했어.","실장한테 할 말이 많았어. 근데 네가 들어가려던 참이라 길게 얘기할 수가 없었어."],["나는 정산실로 들어갔어. 넌 아래에서 기다린다고 했잖아.","아래로 내려갔어. 주차장에서 기다리려고."]],
@@ -8279,6 +8426,8 @@ onDoc("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(b.id==="stest"){if(!dev.sound){dev.sound=true;store.set("b2dev",dev);audio();bar()}
     for(let i=0;i<10;i++)setTimeout(()=>SFX.key("a"),i*(i>5?190:80));setTimeout(()=>SFX.move("a"),1500);setTimeout(()=>SFX.move("b"),2500)}
+  else if(b.id==="memobtn"){mwToggle()}
+  else if(b.dataset.act==="memoclose"){mwToggle(false)}
   else if(b.id==="gear"){const p=$("#settings");p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden)}
   else if(b.id==="lzreset")lzReset();
   else if(b.id==="focus")lzFocus();
